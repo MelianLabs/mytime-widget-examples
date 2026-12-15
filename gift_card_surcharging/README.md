@@ -63,7 +63,7 @@ const sessionResponse = await axios.get(
 
 ### Completing with Surcharge Flag
 
-When completing the gift card purchase, we include the `add_surcharge` flag:
+When completing the gift card purchase, we include the `add_surcharge` flag. We also send back the `uuid` that the create response returned, as `purchase_uuid`. The API refuses to complete a guest draft without it:
 
 ```javascript
 const completeResponse = await axios.post(
@@ -72,6 +72,7 @@ const completeResponse = await axios.post(
     add_surcharge: true, // Enable surcharging
     card_type: "credit", // Card type for surcharge calculation
     payment_intent: paymentIntent,
+    purchase_uuid: giftCardUuid, // the `uuid` from the create response; required for a guest draft
   },
   {
     headers: {
