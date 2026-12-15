@@ -342,7 +342,9 @@
                             {
                                 add_surcharge: true, // Enable surcharging
                                 card_type: (surchargeData && surchargeData.card_type) ? surchargeData.card_type : 'credit',
-                                payment_intent: paymentIntent
+                                payment_intent: paymentIntent,
+                                // The draft token from the create response. The API refuses a guest draft without it.
+                                purchase_uuid: giftCardResponse.data.uuid
                             },
                             {
                                 headers: {

@@ -358,7 +358,9 @@ const handleGiftCardSubmit = async (e) => {
         const completeResponse = await axios.post(
             baseUrlWithoutTrailingSlash + '/api/mkp/v1/gift_card_purchases/' + giftCardResponse.data.id + '/complete',
             {
-                payment_intent: paymentIntent
+                payment_intent: paymentIntent,
+                // The draft token from the create response. The API refuses a guest draft without it.
+                purchase_uuid: giftCardResponse.data.uuid
             },
             {
                 headers: {
@@ -441,9 +443,9 @@ Create a responsive UI using Tailwind CSS with components for:
 |----------|--------|-------------|
 | `/api/mkp/v1/companies/:id` | GET | Fetch company data including locations |
 | `/api/mkp/v1/guests` | POST | Register as a guest user |
-| `/api/mkp/v1/gift_card_purchases` | POST | Create a gift card purchase |
+| `/api/mkp/v1/gift_card_purchases` | POST | Create a gift card purchase. The response `uuid` is the draft token. |
 | `/api/mkp/v1/user/payment_methods/session` | GET | Get a payment session for Stripe |
-| `/api/mkp/v1/gift_card_purchases/:id/complete` | POST | Complete a gift card purchase with payment intent |
+| `/api/mkp/v1/gift_card_purchases/:id/complete` | POST | Complete a gift card purchase with payment intent. Send the draft token as `purchase_uuid`. |
 
 ## Stripe Integration
 

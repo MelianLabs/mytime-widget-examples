@@ -261,7 +261,9 @@
                         const completeResponse = await axios.post(
                             baseUrlWithoutTrailingSlash + '/api/mkp/v1/gift_card_purchases/' + giftCardResponse.data.id + '/complete',
                             {
-                                payment_intent: paymentIntent
+                                payment_intent: paymentIntent,
+                                // The draft token from the create response. The API refuses a guest draft without it.
+                                purchase_uuid: giftCardResponse.data.uuid
                             },
                             {
                                 headers: {
